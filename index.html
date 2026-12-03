@@ -37,10 +37,14 @@ details[open] .plus{transform:rotate(45deg)}
 <p style="margin: 26px 0 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b6ff2a">Till dig som vill handla memecoins</p>
 <h1 style="margin: 10px 0 0; font-weight: 400; font-size: clamp(34px, 6.6vw, 62px); line-height: 1.08; letter-spacing: -0.03em; color: #f3f6ee">Det här är <span style="color: #b6ff2a; font-weight: 700">memecoin-boten</span> jag använder för att tjäna <span style="color: #b6ff2a; font-weight: 700"><u>447&nbsp;000&nbsp;kr</u></span> i månaden</h1>
 <p style="margin: 20px 0 0; max-width: 640px; font-size: clamp(17px, 4.6vw, 20px); line-height: 1.45">Skicka <strong style="color: #b6ff2a">”MEME”</strong> till mig på WhatsApp för att få tillgång och vara med i utlottningen av <strong style="color: #b6ff2a">150&nbsp;000&nbsp;kr</strong>.</p>
-<div style="margin-top: 30px; width: 100%; max-width: min(370px, 76vw); aspect-ratio: 9 / 16; border-radius: 24px; border: 1px solid #232823; background: #111511; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
-<span style="width: 72px; height: 72px; border-radius: 50%; background: #b6ff2a; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="#080908" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
-<!-- VIDEO: replace this whole box with your 9:16 video embed -->
-<span style="color: #8e9686; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">[Din video här · 9:16]</span>
+<div id="vsl" style="margin-top: 30px; width: 100%; max-width: min(370px, 76vw); aspect-ratio: 9 / 16; position: relative; overflow: hidden; border-radius: 24px; border: 1px solid #232823; background: #000000">
+<video id="vsl-video" src="assets/vsl.mp4" poster="assets/vsl-poster.jpg" muted autoplay loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<button type="button" id="vsl-cover" aria-label="Se videon med ljud" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; margin: 0; padding: 24px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; font-family: inherit; color: #ffffff; background: rgba(6, 7, 9, 0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px)">
+<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 3l16 18"></path></svg>
+<span style="font-weight: 800; font-size: 22px; line-height: 1.2">Känsligt innehåll</span>
+<span style="max-width: 260px; font-size: 15px; line-height: 1.4; color: #c9ced6">Se videon nu innan den tas ned.</span>
+<span style="margin-top: 10px; padding: 12px 26px; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 10px; font-weight: 700; font-size: 16px">Se videon</span>
+</button>
 </div>
 <div style="margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; font-size: 15px; font-weight: 600; color: #f3f6ee">
 <span style="display: inline-flex; align-items: center; gap: 7px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b6ff2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>Ingen erfarenhet behövs</span>
@@ -168,6 +172,17 @@ var WHATSAPP_MESSAGE = 'MEME';  // the word that is pre-written in WhatsApp
   var url = 'https://wa.me/' + String(WHATSAPP_NUMBER).replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(WHATSAPP_MESSAGE);
   var links = document.querySelectorAll('a[data-wa]');
   for (var i = 0; i < links.length; i++) { links[i].href = url; links[i].target = '_blank'; links[i].rel = 'noopener'; }
+})();
+(function () {
+  var v = document.getElementById('vsl-video'), cover = document.getElementById('vsl-cover');
+  if (!v || !cover) return;
+  var p = v.play(); if (p && p.catch) p.catch(function () {});   // silent preview behind the cover
+  cover.addEventListener('click', function () {
+    cover.style.display = 'none';
+    v.loop = false; v.muted = false; v.controls = true;
+    try { v.currentTime = 0; } catch (e) {}                      // restart from the beginning, now with sound
+    var q = v.play(); if (q && q.catch) q.catch(function () { v.muted = true; v.play(); });
+  });
 })();
 </script>
 </body>
